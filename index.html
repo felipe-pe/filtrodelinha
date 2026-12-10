@@ -162,7 +162,8 @@
   <nav>
     <a href="#porque">O que importa</a>
     <a href="#caixa">A caixa</a>
-    <a href="#isolamento">Isolamento</a>
+    <a href="#isolamento">O choquinho</a>
+    <a href="#ferro">O ferro possível</a>
     <a href="#nobreak">Nobreak</a>
     <a href="#nao">O que não comprar</a>
   </nav>
@@ -210,7 +211,19 @@
         <p>Não tira a corrente da sua mão para o chão. Você está fora da ilha. Enquanto o prédio não tiver condutor de proteção, o dedo continua sendo o terra. Resistência da carcaça para o neutro acaba com o choquinho e pode colocar a carcaça na fase. Não entra no projeto.</p>
       </article>
     </div>
-    <p class="call">No apartamento com terra de verdade, a caixa usa esse terra e o choquinho acaba. No apartamento sem terra, a caixa avisa, protege as portas pela barra, corta subtensão e sobretensão, e não finge aterramento. Isolar a ilha inteira da rede é o único jeito eletrônico de tirar o choquinho sem terra, e é o ferro que o orçamento tirou.</p>
+    <p class="call">No apartamento com terra de verdade, a caixa usa esse terra e o choquinho acaba. Sem terra, a barra protege as portas e o dedo continua no caminho. O ferro que tira o dedo do circuito está na seção seguinte: 1:1, na potência medida, não o de 3 kVA.</p>
+  </section>
+
+  <section id="ferro">
+    <h2>O ferro que dá para construir</h2>
+    <p class="sub">Não é o toroidal de 3 kVA que sobe a tensão. É um isolador 127 V para 127 V, na potência que o medidor mostrar, com tela. A oficina que enrola motor faz isso. Você faz a caixa em volta.</p>
+    <ol class="chain">
+      <li class="step"><div class="n">1</div><div><strong>Mede antes de escolher o VA</strong><span>Potência real do conjunto por dez minutos, não a soma das fontes de 750 W. O núcleo fica um pouco acima dessa média. Pico curto de placa de vídeo o térmico aguenta. 3.000 VA era o teto teórico, não a encomenda.</span></div></li>
+      <li class="step"><div class="n">2</div><div><strong>1:1, com tela, núcleo aberto</strong><span>Primário 127 V, secundário 127 V, 60 Hz. Tela de cobre entre os enrolamentos, uma espira aberta, um fio só. Esse fio vai ao terra da entrada, nunca à barra do secundário. Ensaio de 2 kV entre primário, secundário e tela. Sem continuidade de um enrolamento ao outro.</span></div></li>
+      <li class="step"><div class="n">3</div><div><strong>Um parafuso no secundário</strong><span>Um lado do secundário, chamado de neutro novo, liga num único ponto à barra das carcaças. O DR de 30 mA fica depois desse ponto. A barra do secundário não encontra o terra do prédio. Se encontrar, a isolação acaba.</span></div></li>
+      <li class="step"><div class="n">4</div><div><strong>Janela e partida suave na frente</strong><span>Perda de neutro põe cerca de 220 V num primário de 127 V, e o secundário sobe junto. A janela abre antes. O resistor de partida limita o pico de magnetização e um relé o tira do circuito.</span></div></li>
+    </ol>
+    <p class="call">Sucata só entra se o megômetro mostrar dois enrolamentos separados, acima de 100 MΩ entre eles. Estabilizador velho quase sempre é autotransformador: um fio contínuo da entrada até a saída. Transformador de micro-ondas não serve.</p>
   </section>
 
   <section id="nobreak">
@@ -231,7 +244,7 @@
   <section id="nao">
     <h2>Continua fora</h2>
     <ul class="nope">
-      <li><strong>Isolador ou autotransformador de 3 kVA</strong> na frente do setup inteiro.</li>
+      <li><strong>Isolador de 3 kVA que eleva a tensão,</strong> toroidal de áudio e autotransformador na frente do setup.</li>
       <li><strong>“3000 VA bivolt blindado” de R$ 200 a R$ 500.</strong> É autotransformador. Blindado é o plástico. Não isola, e a tomada em geral é de 10 A.</li>
       <li><strong>Resistência ou jumper da carcaça para o neutro.</strong> Some com o choquinho e pode energizar o gabinete.</li>
       <li><strong>Levantar o pino terra,</strong> estabilizador, terra em cano ou esquadria.</li>
