@@ -160,23 +160,24 @@
     </div>
   </header>
   <nav>
-    <a href="#porque">Por que não o ferro</a>
+    <a href="#porque">O que importa</a>
     <a href="#caixa">A caixa</a>
-    <a href="#audio">O zumbido</a>
+    <a href="#isolamento">Isolamento</a>
     <a href="#nobreak">Nobreak</a>
     <a href="#nao">O que não comprar</a>
   </nav>
 
   <section id="porque">
-    <h2>O que queima, e o que não resolve</h2>
-    <p class="sub">Em prédio 127/220 V, a perda de neutro joga cerca de 220 V numa fonte feita para 127 V. Um isolador 1:1 entrega esses 220 V do outro lado. Um que eleve de 127 V para 220 V entrega ainda mais. O ferro não é proteção contra isso.</p>
+    <h2>O que importa, e quem resolve</h2>
+    <p class="sub">Subtensão, sobretensão, surto, estática e zumbido são problemas diferentes. Cada um tem uma peça barata. O isolador de 3 kVA não faz o trabalho das outras e custa o que custa porque carrega o setup inteiro.</p>
     <table>
-      <thead><tr><th>Ameaça</th><th>Quem segura</th><th>O isolador de 3 kVA</th></tr></thead>
+      <thead><tr><th>O que você quer evitar</th><th>Quem resolve</th></tr></thead>
       <tbody>
-        <tr><td>Sobretensão que fica</td><td>Supervisor, abre um contator</td><td>Deixa passar</td></tr>
-        <tr><td>Surto curto</td><td>DPS de 175 V</td><td>Não é a função dele</td></tr>
-        <tr><td>Choque sem terra no prédio</td><td>DR de 30 mA</td><td>Ajuda, se o secundário estiver certo. Custa o núcleo inteiro.</td></tr>
-        <tr><td>Zumbido entre máquinas</td><td>Um terra só, e isolador no cabo de áudio</td><td>Pesado demais para o sintoma medido</td></tr>
+        <tr><td>Subtensão e sobretensão que ficam</td><td>Supervisor de tensão. Abre o contator fora de uns 100 a 140 V. O isolador deixaria a sobretensão passar.</td></tr>
+        <tr><td>Surto curto</td><td>DPS classe II de 175 V.</td></tr>
+        <tr><td>Choque, terra ruim do prédio</td><td>DR de 30 mA. Sem terra improvisado.</td></tr>
+        <tr><td>Carga estática e choquinho entre carcaças</td><td>Uma barra de terra só, na caixa. Todas as réguas e gabinetes se encontram ali. A diferença entre as máquinas some. Estática de verdade, a do tapete, também escoa por esse terra se o prédio tiver condutor de proteção.</td></tr>
+        <tr><td>Zumbido e laço de terra no áudio</td><td>Isolador galvânico no cabo P2. O isolamento fica no sinal, onde o zumbido entra, não num ferro de 15 kg.</td></tr>
       </tbody>
     </table>
     <p class="call">A fonte do PC já isola a rede da placa. Comprar outro isolamento de 3 kVA na frente das três é pagar duas vezes pelo mesmo serviço. O pico realista, 1.400 a 1.700 W, cabe num circuito de 20 A sem transformador nenhum.</p>
@@ -195,19 +196,20 @@
     <p class="call">Filtro EMI de 20 A é opcional e barato perto do ferro. Trata chiado de alta frequência. Não cura zumbido de 60 Hz. Some as fugas dele e das fontes: tem que ficar folgada abaixo dos 30 mA do DR.</p>
   </section>
 
-  <section id="audio">
-    <h2>O zumbido, no cabo</h2>
-    <p class="sub">O cabo da chamada já mediu −78 dB. O −58 dB aparece com o Mac ocioso e não muda na bateria. Não é motivo para um núcleo de 3 kVA.</p>
+  <section id="isolamento">
+    <h2>Isolamento, no lugar certo</h2>
+    <p class="sub">Isolar é separar dois circuitos que não precisam encostar. No áudio, isso é um transformadorzinho no cabo. Na energia do setup inteiro, seria o núcleo de 3 kVA. A medição não pede o segundo.</p>
     <div class="grid">
       <article class="card">
-        <h3>Agora</h3>
-        <p>Isolador de loop de terra no P2, transformador 1:1 de áudio. Põe, mede, tira, mede. Custa dezenas de reais. Se o piso cair, o problema era o laço do cabo, não a rede.</p>
+        <h3>O isolamento que entra agora</h3>
+        <p>Isolador de loop de terra, P2 para P2, transformador 1:1. Galvânico de verdade: o terra do Mac de trabalho não fecha pelo cabo com o terra de quem grava. Põe, mede o piso em dB, tira, mede de novo. Se o −58 dB cair, era laço. Se não cair, o zumbido nasce dentro do Mac ocioso, e ferro nenhum na tomada muda isso. A bateria já mostrou o mesmo número que a tomada.</p>
       </article>
       <article class="card">
-        <h3>Só se a medição pedir</h3>
-        <p>Aí sim um isolador de força, e pequeno: 300 a 500 VA, só na máquina do áudio. Não nos três PCs. O de 3 kVA continua dispensado.</p>
+        <h3>A estática</h3>
+        <p>O choquinho no gabinete, com a máquina sem terra, não é carga de tapete. É fuga dos filtros da fonte, perto de metade da tensão da rede. A barra única põe os gabinetes no mesmo potencial, e o zumbido entre eles cai. Sem condutor de proteção no prédio, essa barra não vira terra de verdade. Não ligue ela no neutro, em cano ou em esquadria. O DR cobre o choque enquanto o terra do imóvel não existe.</p>
       </article>
     </div>
+    <p class="call">Isolador de força só volta com a medição na mão, e pequeno: 300 a 500 VA, só na máquina do áudio. Não na frente dos três PCs.</p>
   </section>
 
   <section id="nobreak">
