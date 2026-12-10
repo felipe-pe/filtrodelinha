@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Filtro de linha — caixa de 127 V</title>
-<meta name="description" content="Caixa portátil para rede ruim em 127 V: janela de tensão, DPS, isolador blindado e terra local. Não é nobreak.">
+<title>Filtro de linha — caixa de entrada</title>
+<meta name="description" content="Caixa de entrada e réguas de 20 A para o setup em Salvador. Ponto único de terra. Isolador só se a medição pedir.">
 <style>
   :root {
     --ink: #1a1612;
@@ -69,13 +69,8 @@
     letter-spacing: -0.03em;
     margin: 10px 0 12px;
   }
-  .lede { max-width: 62ch; margin: 0; color: #e7dccb; }
-  .specs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 22px;
-  }
+  .lede { max-width: 64ch; margin: 0; color: #e7dccb; }
+  .specs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
   .specs span {
     border: 1px solid #3a342c;
     border-radius: 999px;
@@ -84,13 +79,7 @@
     font-size: 12px;
     letter-spacing: 0.04em;
   }
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px 18px;
-    margin: 18px 4px 0;
-    font-size: 14px;
-  }
+  nav { display: flex; flex-wrap: wrap; gap: 14px 18px; margin: 18px 4px 0; font-size: 14px; }
   nav a { color: var(--muted); text-decoration: none; }
   nav a:hover { color: var(--ink); }
   section { margin-top: 42px; }
@@ -103,7 +92,7 @@
   }
   .sub { color: var(--muted); margin: 0 0 16px; max-width: 68ch; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  article.card, .path, .step, .nope li, table {
+  article.card, .step, table, .call {
     background: var(--sheet);
     border: 1px solid var(--line);
     border-radius: 12px;
@@ -111,16 +100,6 @@
   article.card { padding: 16px 16px 14px; }
   article.card h3 { margin: 0 0 6px; font-size: 16px; }
   article.card p { margin: 0; color: var(--muted); }
-  .paths { display: grid; gap: 10px; }
-  .path { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 14px 16px; }
-  .path b {
-    font-family: ui-monospace, Menlo, Consolas, monospace;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--copper);
-  }
-  .path p { margin: 4px 0 0; }
   ol.chain { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   ol.chain li.step {
     display: grid;
@@ -144,14 +123,11 @@
   th, td { text-align: left; padding: 12px 14px; vertical-align: top; border-bottom: 1px solid var(--line); }
   th { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
   tr:last-child td { border-bottom: 0; }
-  ul.nope { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  ul.nope li { padding: 12px 14px; }
-  ul.nope li strong { color: var(--bad); }
+  td.num { font-family: ui-monospace, Menlo, Consolas, monospace; white-space: nowrap; }
   .call {
     margin-top: 14px;
     padding: 14px 16px;
     border-left: 4px solid var(--copper);
-    background: #f3e6d4;
     border-radius: 0 12px 12px 0;
   }
   .schematic {
@@ -162,14 +138,17 @@
     overflow-x: auto;
   }
   .schematic svg { width: 100%; min-width: 640px; height: auto; display: block; }
-  footer {
-    margin-top: 48px;
-    color: var(--muted);
-    font-size: 14px;
-    max-width: 70ch;
+  ul.nope { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  ul.nope li {
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
   }
+  ul.nope strong { color: var(--bad); }
+  footer { margin-top: 48px; color: var(--muted); font-size: 14px; max-width: 70ch; }
   @media (max-width: 700px) {
-    .grid, .path { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; }
     header.panel { padding: 24px 18px 18px; }
   }
 </style>
@@ -177,158 +156,116 @@
 <body>
 <div class="wrap">
   <header class="panel">
-    <p class="kicker">Caixa portátil · Salvador · 60 Hz</p>
+    <p class="kicker">Setup · Salvador · ponto único</p>
     <h1>Filtro de linha.</h1>
-    <p class="lede">Uma caixa para levar o PC a prédio com rede ruim. Ela corta sobretensão longa, segura surto curto, isola fase e neutro do prédio e cria uma massa só para os equipamentos. Não é nobreak. Não regula. Não endireita harmônico de 180 Hz.</p>
+    <p class="lede">Três PCs, um Mac e o áudio entre eles saem de um só ponto. A caixa de entrada protege, filtra alta frequência e mede. As réguas só distribuem. Transformador isolador não é o começo: ele não alivia o circuito e só entra se a medição ainda mostrar ruído de rede.</p>
     <div class="specs">
-      <span>127 V</span>
-      <span>10 A</span>
-      <span>700–800 W contínuos</span>
-      <span>isolador 1,5 kVA</span>
+      <span>127 V agora</span>
+      <span>220 V nativo se houver</span>
+      <span>circuito de 20 A</span>
+      <span>réguas de 20 A</span>
       <span>DR 30 mA</span>
     </div>
   </header>
   <nav>
-    <a href="#caminho">Para onde vai o ruído</a>
-    <a href="#caixa">Ordem da caixa</a>
-    <a href="#compra">O que comprar</a>
-    <a href="#nao">O que não comprar</a>
-    <a href="#teste">Como testar</a>
+    <a href="#medido">O que já foi medido</a>
+    <a href="#conta">A conta</a>
+    <a href="#caixa">Caixa de entrada</a>
+    <a href="#reguas">Réguas</a>
+    <a href="#nao">O que não fazer</a>
   </nav>
 
-  <section>
-    <h2>O que mata equipamento aqui</h2>
-    <p class="sub">Em rede de 127 V, a perda de neutro joga cerca de 220 V na tomada e fica assim por minutos. Isso queima fonte. Surto de microssegundo queima também. Harmônico e estática envelhecem e incomodam; quase nunca são o tiro.</p>
-    <div class="grid">
-      <article class="card">
-        <h3>A caixa resolve</h3>
-        <p>Sobretensão sustentada, surto curto, ruído de modo comum, tensão entre neutro e terra do prédio, e diferença de potencial entre os gabinetes.</p>
-      </article>
-      <article class="card">
-        <h3>A caixa não resolve</h3>
-        <p>Apagão. Queda funda abaixo do que a fonte aguenta. Senoide já torta em 180, 300 e 420 Hz. Tomada de 220 V — esta versão é só 127 V.</p>
-      </article>
-    </div>
+  <section id="medido">
+    <h2>O que já foi medido</h2>
+    <p class="sub">O cabo P2 da transcrição não é o problema. O zumbido aparece com o Mac ocioso e não muda na bateria. Loop de terra se trata no sinal, com todo mundo aterrado.</p>
+    <table>
+      <thead><tr><th>Medição</th><th>Resultado</th><th>Leitura</th></tr></thead>
+      <tbody>
+        <tr><td>Pico do áudio no cabo</td><td class="num">−6,7 dB</td><td>Nível certo, sem clipping</td></tr>
+        <tr><td>Piso durante a chamada</td><td class="num">−78 dB</td><td>Cabo limpo, uns 70 dB abaixo da fala</td></tr>
+        <tr><td>Mac ocioso</td><td class="num">−58 dB</td><td>Picos de −40 dB, cara de 60 ou 120 Hz</td></tr>
+        <tr><td>Bateria contra tomada</td><td class="num">−58,0 / −58,1 dB</td><td>O carregador do Mac não cria o loop</td></tr>
+      </tbody>
+    </table>
+    <p class="call">Toda compra de “redução de ruído” passa por medição antes e depois, em dB. O próximo instrumento é o medidor de tomada, para trocar a estimativa de potência por pico real.</p>
   </section>
 
-  <section id="caminho">
-    <h2>Para onde vai a energia ruim</h2>
-    <p class="sub">Nada some dentro do ferro. O transformador separa três caminhos. Só um deles atravessa para o secundário.</p>
-    <div class="paths">
-      <div class="path">
-        <b>01 Fase contra neutro</b>
-        <div>
-          <strong>Atravessa.</strong>
-          <p>60 Hz, perda de neutro e harmônico baixo viram fluxo e reaparecem no secundário, quase na mesma proporção. Um isolador 1:1 não abaixa 220 V para 127 V. Quem tira isso da frente é o protetor de tensão, abrindo antes do transformador.</p>
-        </div>
-      </div>
-      <div class="path">
-        <b>02 Os dois fios contra a terra</b>
-        <div>
-          <strong>Vai para a tela, e da tela para o PE.</strong>
-          <p>Modo comum não gera fluxo útil. Ele quer pular a isolação por capacitância. A fita eletrostática, aberta, sem fechar espira, é o ralo. O fio da tela desce no terra do prédio. Solto, o ralo entope.</p>
-        </div>
-      </div>
-      <div class="path">
-        <b>03 Carga parada</b>
-        <div>
-          <strong>Não atravessa o núcleo.</strong>
-          <p>Estática não gera fluxo. No secundário, um único parafuso liga o neutro novo na barra de cobre. A carga escoa por ali para as carcaças e, se existir, para o terra do prédio. Sem esse parafuso, o multímetro marca dezenas de volts fantasma que somem assim que se liga a barra.</p>
-        </div>
-      </div>
+  <section id="conta">
+    <h2>Cabe num circuito de 20 A</h2>
+    <p class="sub">Pico realista do conjunto: 1.400 a 1.700 W. Em 127 V isso é 11 a 13 A. A margem contínua de um circuito de 20 A, a 80%, é 2.032 W. O teto teórico das três fontes de 750 W não cabe, e também não é o uso destes PCs.</p>
+    <div class="grid">
+      <article class="card">
+        <h3>Cenário de hoje</h3>
+        <p>Um circuito de 20 A em 127 V, saudável, sem ar-condicionado nem micro-ondas no mesmo disjuntor. Tudo sai de um ponto. Ligar os PCs em sequência evita o pico de partida.</p>
+      </article>
+      <article class="card">
+        <h3>O 220 V que vale</h3>
+        <p>É o nativo, entre duas fases. Aí até o teto teórico cabe. Um autotransformador não aumenta a capacidade da tomada: a potência continua saindo da parede, mais as perdas.</p>
+      </article>
     </div>
-    <p class="call">O terra de proteção não se levanta. A limpeza é isolar fase e neutro, não cortar o pino terra. Chave de ground-lift deixa a carcaça do PC morder, por causa do capacitor Y da fonte.</p>
   </section>
 
   <section id="caixa">
-    <h2>Ordem da caixa</h2>
-    <p class="sub">Sempre a mesma sequência. O DPS fica depois do protetor. Na frente, 220 V sustentado cozinha o varistor de 175 V.</p>
+    <h2>Ordem elétrica</h2>
+    <p class="sub">A caixa fica entre a tomada de 20 A e as réguas. O desenho mecânico, onde cada transformador e cada placa senta, fica fora desta ficha.</p>
     <div class="schematic" aria-hidden="true">
       <svg viewBox="0 0 820 92" xmlns="http://www.w3.org/2000/svg">
-        <line x1="16" y1="46" x2="804" y2="46" stroke="#c47a45" stroke-width="2"/>
+        <line x1="16" y1="36" x2="804" y2="36" stroke="#c47a45" stroke-width="2"/>
+        <line x1="520" y1="36" x2="520" y2="68" stroke="#c47a45" stroke-width="2"/>
+        <line x1="430" y1="68" x2="690" y2="68" stroke="#c47a45" stroke-width="2"/>
         <g font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#f3eadf" text-anchor="middle">
-          <circle cx="70" cy="46" r="4" fill="#e2b15a"/>
-          <text x="70" y="28">tomada</text>
-          <circle cx="190" cy="46" r="4" fill="#e2b15a"/>
-          <text x="190" y="28">disjuntor</text>
-          <circle cx="320" cy="46" r="4" fill="#e2b15a"/>
-          <text x="320" y="28">janela 100–140 V</text>
-          <circle cx="450" cy="46" r="4" fill="#e2b15a"/>
-          <text x="450" y="28">DPS 175 V</text>
-          <circle cx="560" cy="46" r="4" fill="#e2b15a"/>
-          <text x="560" y="28">filtro EMI</text>
-          <circle cx="670" cy="46" r="4" fill="#e2b15a"/>
-          <text x="670" y="28">isolador</text>
-          <circle cx="770" cy="46" r="4" fill="#e2b15a"/>
-          <text x="770" y="72">DR + barra</text>
+          <circle cx="70" cy="36" r="4" fill="#e2b15a"/>
+          <text x="70" y="22">tomada 20 A</text>
+          <circle cx="210" cy="36" r="4" fill="#e2b15a"/>
+          <text x="210" y="22">disjuntor</text>
+          <circle cx="330" cy="36" r="4" fill="#e2b15a"/>
+          <text x="330" y="22">DR 30 mA</text>
+          <circle cx="450" cy="36" r="4" fill="#e2b15a"/>
+          <text x="450" y="22">DPS + EMI</text>
+          <circle cx="430" cy="68" r="4" fill="#e2b15a"/>
+          <text x="430" y="86">régua 1</text>
+          <circle cx="690" cy="68" r="4" fill="#e2b15a"/>
+          <text x="690" y="86">régua 2</text>
         </g>
       </svg>
     </div>
     <ol class="chain" style="margin-top:12px">
-      <li class="step"><div class="n">1</div><div><strong>Disjuntor bipolar 10 A, curva C</strong><span>Abre fase e neutro. É o teto da tomada de 10 A.</span></div></li>
-      <li class="step"><div class="n">2</div><div><strong>Protetor de tensão monofásico, trilho DIN, 40 A, ajustável</strong><span>Arma só entre cerca de 100 e 140 V. Fora disso o resto da caixa nem energiza. Esse módulo já faz o papel do relé e do contator.</span></div></li>
-      <li class="step"><div class="n">3</div><div><strong>Dois DPS Clamper VCL 175 V, classe II</strong><span>O módulo vermelho de trilho. 175 V é o certo para 127 V. 275 V, nesta rede, deixa o pico passar alto.</span></div></li>
-      <li class="step"><div class="n">4</div><div><strong>Filtro EMI de painel, 10 A</strong><span>Lata com borne ou IEC. Não é régua de computador.</span></div></li>
-      <li class="step"><div class="n">5</div><div><strong>Soft-start e isolador toroidal de 1,5 kVA, com tela</strong><span>Primário 2×127 V, secundário 127 V. Resistor de fio 33 Ω / 50 W em série por uns 200 ms, depois um relé o curto-circuita. Sem isso o disjuntor abre na partida. O fio da tela vai no PE de entrada e em nenhum outro ponto.</span></div></li>
-      <li class="step"><div class="n">6</div><div><strong>DR bipolar 30 mA e a barra de cobre</strong><span>Um parafuso só liga o neutro do secundário na barra. Da mesma barra saem o terra de cada tomada, a carcaça e o borne da garra. Nenhum outro vínculo com o neutro do prédio.</span></div></li>
+      <li class="step"><div class="n">1</div><div><strong>Disjuntor de 20 A</strong><span>Chave geral. Bipolar se o 220 V for entre duas fases, sem neutro.</span></div></li>
+      <li class="step"><div class="n">2</div><div><strong>DR bipolar de 30 mA, tipo A</strong><span>Protege pessoa mesmo se o imóvel não tiver terra de verdade. A soma das fugas do filtro e das fontes tem que ficar bem abaixo disso.</span></div></li>
+      <li class="step"><div class="n">3</div><div><strong>DPS classe III e filtro EMI de 20 A, 250 V</strong><span>O filtro corta ruído de alta frequência das fontes. Não cura zumbido de 60 Hz. Sem terra no imóvel, os dois perdem função.</span></div></li>
+      <li class="step"><div class="n">4</div><div><strong>Medidor de trilho</strong><span>Tensão, corrente, potência e energia. O pico medido substitui a estimativa de 1.400 a 1.700 W.</span></div></li>
+      <li class="step"><div class="n">5</div><div><strong>Duas saídas em estrela</strong><span>Cada régua sai da caixa. Régua não alimenta régua. Nada em série com o condutor de terra. Carcaça metálica da caixa no mesmo terra.</span></div></li>
     </ol>
+    <p class="call">Fio de 2,5 mm² ou mais, terminal prensado, prensa-cabo, módulo certificado. Quadro do prédio, circuito dedicado e DPS classe II são serviço de eletricista, no próximo imóvel.</p>
   </section>
 
-  <section id="compra">
-    <h2>Duas idas</h2>
-    <p class="sub">A primeira fecha a proteção e já dá para testar a janela. A segunda é o isolador, que se encomenda.</p>
-    <table>
-      <thead><tr><th>Peça</th><th>Como pedir</th></tr></thead>
-      <tbody>
-        <tr><td>Quadro de sobrepor, 12 módulos</td><td>Com trilho DIN e barramento de terra</td></tr>
-        <tr><td>Disjuntor 2P 10 A curva C</td><td>Abre fase e neutro</td></tr>
-        <tr><td>Protetor de tensão 40 A</td><td>“Protetor de subtensão e sobretensão ajustável, trilho DIN”</td></tr>
-        <tr><td>2× Clamper VCL 175 V</td><td>Classe II, módulo de trilho, não a régua</td></tr>
-        <tr><td>DR 2P 30 mA, 25 A</td><td>Interruptor diferencial</td></tr>
-        <tr><td>Tomadas 2P+T 10 A</td><td>NBR 14136, duas</td></tr>
-        <tr><td>Cabo PP 3×2,5 mm²</td><td>Dois metros, mais flexível preto, azul e verde-amarelo</td></tr>
-        <tr><td>Filtro EMI 10 A</td><td>Busca “filtro EMI 10 A” ou “filtro de linha IEC 10 A”</td></tr>
-        <tr><td>Resistor 33 Ω / 50 W e relé 127 V</td><td>Contato de 10 A, para o soft-start</td></tr>
-      </tbody>
-    </table>
-    <p class="call">Texto para o enrolador: transformador isolador toroidal, 60 Hz, 1500 VA. Primário 2×127 V (paralelo em 127, série em 220). Secundário 127 V. Blindagem eletrostática entre os enrolamentos, fita aberta, fio próprio para fora. Isolação de pelo menos 4 kV. Não é autotransformador. Não é bivolt por derivação. Não quero secundário de 220 V. Na entrega têm de ser quatro fios de força mais o fio fino da tela.</p>
-  </section>
-
-  <section id="nao">
-    <h2>Não compra</h2>
-    <ul class="nope">
-      <li><strong>Régua iClamper.</strong> É varistor de tomada. Serve esta noite. Não isola e o Uc dela é 275 V.</li>
-      <li><strong>Estabilizador e nobreak interativo.</strong> Não isolam a rede e não criam terra novo.</li>
-      <li><strong>Toroidal de áudio</strong> 50-0-50 V, e qualquer “isolador” com entrada e saída no mesmo enrolamento.</li>
-      <li><strong>DPS 275 V</strong> “porque aguenta mais”. Em 127 V ele quase não grampeia.</li>
-      <li><strong>Filtro LC</strong> sintonizado em harmônico. Com fonte PFC isso ressoa e estoura capacitor.</li>
-    </ul>
-  </section>
-
-  <section id="teste">
-    <h2>Antes de plugar o PC</h2>
+  <section id="reguas">
+    <h2>Réguas de 20 A</h2>
+    <p class="sub">A forma é a régua de rack de 19 polegadas, 12 tomadas, corpo metálico, como as de linha profissional. A especificação que vale é a de 20 A, não a de consumo de 10 A.</p>
     <div class="grid">
       <article class="card">
-        <h3>Janela</h3>
-        <p>Com a rede normal em 127 V, abaixa o máximo do protetor para 120 V. A saída tem que cair. Volta o ajuste para 140 V e ela religa.</p>
+        <h3>O que a régua é</h3>
+        <p>Distribuição. Plugue de 20 A, cabo de 2,5 mm², terra contínuo em toda tomada NBR 14136, 127 e 220 V, certificação. Disjuntor rearmável próprio é bem-vindo. Proteção eletrônica embutida não, porque a caixa já faz isso.</p>
       </article>
       <article class="card">
-        <h3>Fantasma</h3>
-        <p>Secundário solto, multímetro de impedância alta marca dezenas de volts. Liga um lado na barra e a leitura cai para perto de zero.</p>
-      </article>
-      <article class="card">
-        <h3>DR e terra</h3>
-        <p>O botão de teste derruba a saída. Continuidade da barra até o pino terra de cada tomada, abaixo de 0,1 Ω.</p>
-      </article>
-      <article class="card">
-        <h3>Tela</h3>
-        <p>O fio da blindagem está no PE de entrada. Não está no neutro, nem no secundário, nem solto.</p>
+        <h3>O que ela não é</h3>
+        <p>Não é filtro, não é isolador e não é extensão comum em série. Os protetores finos que já existem podem ficar na ponta, se a corrente nominal de cada um aguentar. Vários de consumo são de 10 A.</p>
       </article>
     </div>
   </section>
 
+  <section id="nao">
+    <h2>Fora, até a medição dizer o contrário</h2>
+    <ul class="nope">
+      <li><strong>Isolador de força como primeira compra.</strong> Não reduz os ampères na tomada. Só entra se, com terra e isolação de sinal corretos, o espectro ainda mostrar ruído de modo comum da rede.</li>
+      <li><strong>Autotransformador para “ganhar” 220 V.</strong> A parede continua entregando a mesma potência, mais a perda. Corrente de partida alta e campo magnético perto do áudio.</li>
+      <li><strong>Levantar o pino terra.</strong> Tira o zumbido e tira a proteção. O isolador certo é o de sinal, P2, 1:1, medido antes e depois.</li>
+      <li><strong>Estabilizador.</strong> Fonte chaveada não precisa. Pode atrapalhar.</li>
+    </ul>
+  </section>
+
   <footer>
-    <p>Rede de 127 V mata do mesmo jeito. Trabalhe com a caixa aberta só desenergizada. Capacitor de filtro segura carga. DPS de 175 V em tomada de 220 V conduz direto e queima: prédio de 220 V é outra etapa, com o primário em série e outro Uc. Isto é uma ficha de bancada, não um projeto assinado.</p>
+    <p>Rede mata do mesmo jeito em 127 V. Sem terra de verdade, não invente retorno em neutro, cano ou esquadria: o DR e o ponto único ainda protegem e igualam as carcaças; o surto e o filtro EMI não. Esta ficha é o quadro elétrico do setup, não a lista de compras e não o desenho da caixa.</p>
   </footer>
 </div>
 </body>
