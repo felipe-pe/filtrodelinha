@@ -176,7 +176,7 @@
         <tr><td>Subtensão e sobretensão que ficam</td><td>Supervisor de tensão. Abre o contator fora de uns 100 a 140 V. O isolador deixaria a sobretensão passar.</td></tr>
         <tr><td>Surto curto</td><td>DPS classe II de 175 V.</td></tr>
         <tr><td>Choque, terra ruim do prédio</td><td>DR de 30 mA. Sem terra improvisado.</td></tr>
-        <tr><td>Carga estática e choquinho entre carcaças</td><td>Uma barra de terra só, na caixa. Todas as réguas e gabinetes se encontram ali. A diferença entre as máquinas some. Estática de verdade, a do tapete, também escoa por esse terra se o prédio tiver condutor de proteção.</td></tr>
+        <tr><td>Choquinho na carcaça e porta que queima</td><td>A barra única impede que a fuga passe pelo USB, pelo HDMI ou pelo áudio, de uma máquina para a outra. O choque no dedo, contra o chão, só some com terra de verdade ou com isolador na frente de tudo que está ligado entre si.</td></tr>
         <tr><td>Zumbido e laço de terra no áudio</td><td>Isolador galvânico no cabo P2. O isolamento fica no sinal, onde o zumbido entra, não num ferro de 15 kg.</td></tr>
       </tbody>
     </table>
@@ -191,25 +191,26 @@
       <li class="step"><div class="n">2</div><div><strong>Supervisor de tensão, com contator de 25 A</strong><span>O relé não aguenta 20 A. Ele só manda. O contator é quem abre. Faixa em torno de 100 a 140 V na rede de 127 V. Fora disso, o setup desliga. É esta a peça que o isolador não substitui.</span></div></li>
       <li class="step"><div class="n">3</div><div><strong>DPS classe II, Uc de 175 V</strong><span>Surto. Um de 275 V em rede de 127 V deixa passar tensão demais antes de conduzir.</span></div></li>
       <li class="step"><div class="n">4</div><div><strong>DR bipolar de 30 mA, tipo A</strong><span>Protege pessoa mesmo sem terra de verdade no imóvel. Não inventar terra em neutro, cano ou esquadria.</span></div></li>
-      <li class="step"><div class="n">5</div><div><strong>Duas réguas de rack, 12 tomadas, versão de 20 A</strong><span>Cabo de 2,5 mm², terra contínuo, saindo da caixa. Régua não alimenta régua. Os PCs ligam em sequência, para o pico de partida não derrubar o disjuntor.</span></div></li>
+      <li class="step"><div class="n">5</div><div><strong>Supervisor de terra e de polaridade</strong><span>Mede fase-neutro, fase-terra e neutro-terra. Lâmpada verde se o terra existe. Lâmpada vermelha se a carcaça vai dar choquinho. Polaridade invertida não fecha o contator. Não inventa terra.</span></div></li>
+      <li class="step"><div class="n">6</div><div><strong>Barra única e duas réguas de 20 A</strong><span>Tudo que se fala por cabo — PC, monitor, USB, HDMI, áudio — sai dessa barra. Cabo de 2,5 mm². Régua não alimenta régua.</span></div></li>
     </ol>
     <p class="call">Filtro EMI de 20 A é opcional e barato perto do ferro. Trata chiado de alta frequência. Não cura zumbido de 60 Hz. Some as fugas dele e das fontes: tem que ficar folgada abaixo dos 30 mA do DR.</p>
   </section>
 
   <section id="isolamento">
-    <h2>Isolamento, no lugar certo</h2>
-    <p class="sub">Isolar é separar dois circuitos que não precisam encostar. No áudio, isso é um transformadorzinho no cabo. Na energia do setup inteiro, seria o núcleo de 3 kVA. A medição não pede o segundo.</p>
+    <h2>O choquinho não é estática</h2>
+    <p class="sub">Cada fonte chaveada tem capacitores da fase e do neutro para a carcaça. Sem terra, a carcaça fica perto de metade da tensão da rede. Em 127 V, uma fonte entrega cerca de 0,2 mA. Três PCs e os monitores somam, e o dedo sente 60 Hz o tempo todo. Isso não é carga de tapete.</p>
     <div class="grid">
       <article class="card">
-        <h3>O isolamento que entra agora</h3>
-        <p>Isolador de loop de terra, P2 para P2, transformador 1:1. Galvânico de verdade: o terra do Mac de trabalho não fecha pelo cabo com o terra de quem grava. Põe, mede o piso em dB, tira, mede de novo. Se o −58 dB cair, era laço. Se não cair, o zumbido nasce dentro do Mac ocioso, e ferro nenhum na tomada muda isso. A bateria já mostrou o mesmo número que a tomada.</p>
+        <h3>O que isso faz com os componentes</h3>
+        <p>Dentro de um PC sozinho, a placa já está isolada pela própria fonte. O dano contínuo acontece na porta. USB, HDMI e áudio viram o fio de retorno quando uma máquina tem terra e a outra não. A barra única acaba com esse caminho: a ilha inteira sobe junta, e entre as carcaças a tensão é zero.</p>
       </article>
       <article class="card">
-        <h3>A estática</h3>
-        <p>O choquinho no gabinete, com a máquina sem terra, não é carga de tapete. É fuga dos filtros da fonte, perto de metade da tensão da rede. A barra única põe os gabinetes no mesmo potencial, e o zumbido entre eles cai. Sem condutor de proteção no prédio, essa barra não vira terra de verdade. Não ligue ela no neutro, em cano ou em esquadria. O DR cobre o choque enquanto o terra do imóvel não existe.</p>
+        <h3>O que a barra não faz</h3>
+        <p>Não tira a corrente da sua mão para o chão. Você está fora da ilha. Enquanto o prédio não tiver condutor de proteção, o dedo continua sendo o terra. Resistência da carcaça para o neutro acaba com o choquinho e pode colocar a carcaça na fase. Não entra no projeto.</p>
       </article>
     </div>
-    <p class="call">Isolador de força só volta com a medição na mão, e pequeno: 300 a 500 VA, só na máquina do áudio. Não na frente dos três PCs.</p>
+    <p class="call">No apartamento com terra de verdade, a caixa usa esse terra e o choquinho acaba. No apartamento sem terra, a caixa avisa, protege as portas pela barra, corta subtensão e sobretensão, e não finge aterramento. Isolar a ilha inteira da rede é o único jeito eletrônico de tirar o choquinho sem terra, e é o ferro que o orçamento tirou.</p>
   </section>
 
   <section id="nobreak">
@@ -232,12 +233,13 @@
     <ul class="nope">
       <li><strong>Isolador ou autotransformador de 3 kVA</strong> na frente do setup inteiro.</li>
       <li><strong>“3000 VA bivolt blindado” de R$ 200 a R$ 500.</strong> É autotransformador. Blindado é o plástico. Não isola, e a tomada em geral é de 10 A.</li>
-      <li><strong>Levantar o pino terra,</strong> estabilizador, terra em cano.</li>
+      <li><strong>Resistência ou jumper da carcaça para o neutro.</strong> Some com o choquinho e pode energizar o gabinete.</li>
+      <li><strong>Levantar o pino terra,</strong> estabilizador, terra em cano ou esquadria.</li>
     </ul>
   </section>
 
   <footer>
-    <p>Robustez aqui é desligar fora da faixa, drenar surto e não espalhar terra. O ferro grande volta só com número medido que justifique, e mesmo assim pequeno, numa máquina só. Caixa aberta só desenergizada.</p>
+    <p>A caixa viaja. Onde houver terra, ela usa e o choquinho acaba. Onde não houver, ela avisa, segura a tensão e não deixa a fuga passar de uma porta para a outra. Não fabrica aterramento. Caixa aberta só desenergizada.</p>
   </footer>
 </div>
 </body>
