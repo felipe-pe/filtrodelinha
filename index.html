@@ -178,6 +178,7 @@
   <nav>
     <a href="#medido">O que já foi medido</a>
     <a href="#papeis">O autotransformador</a>
+    <a href="#compara">Comparação</a>
     <a href="#caixa">Ordem da caixa</a>
     <a href="#reguas">Réguas</a>
     <a href="#nao">O que continua fora</a>
@@ -219,6 +220,63 @@
         <p>O isolador não muda 127 V em 220 V. Quem faz essa conversão é o autotransformador. Os dois ficam em série: primeiro a tensão, depois a separação.</p>
       </article>
     </div>
+  </section>
+
+  <section id="compara">
+    <h2>Autotransformador contra isolador</h2>
+    <p class="sub">Os dois são ferro e cobre. A diferença é se o fio da entrada encosta no fio da saída.</p>
+    <table>
+      <thead>
+        <tr><th></th><th>Autotransformador</th><th>Transformador isolador</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Enrolamento</td>
+          <td>Um só, com derivação. A entrada e a saída compartilham cobre.</td>
+          <td>Dois, separados. Nenhum fio liga um lado ao outro.</td>
+        </tr>
+        <tr>
+          <td>Isolação galvânica</td>
+          <td>Não tem. A rede do prédio continua eletricamente no setup.</td>
+          <td>Tem. O secundário é outro circuito.</td>
+        </tr>
+        <tr>
+          <td>Terra e neutro</td>
+          <td>Não cria referência nova. O neutro da tomada segue sendo o neutro.</td>
+          <td>O secundário ganha um neutro novo, amarrado num ponto só à barra de terra da caixa.</td>
+        </tr>
+        <tr>
+          <td>Ruído de modo comum</td>
+          <td>Passa. Não há tela entre dois circuitos, porque só existe um.</td>
+          <td>A tela entre os enrolamentos desvia o modo comum para o terra da entrada.</td>
+        </tr>
+        <tr>
+          <td>O que o núcleo transforma</td>
+          <td>Só a diferença de tensão. De 127 V para 220 V, cerca de 42% da potência cruza o ferro. O resto segue pelo fio.</td>
+          <td>A potência inteira cruza o ferro. O núcleo é do tamanho da carga, não de uma fração dela.</td>
+        </tr>
+        <tr>
+          <td>Tamanho, peso e perda</td>
+          <td>Menor, mais leve, mais barato e com menos perda para a mesma potência na saída.</td>
+          <td>Maior. Dois enrolamentos completos, mais cobre, um pouco mais de calor.</td>
+        </tr>
+        <tr>
+          <td>Tensão nesta caixa</td>
+          <td>É quem faz 127 V virar 220 V.</td>
+          <td>O desta caixa é 220 V para 220 V. Não é ele quem eleva.</td>
+        </tr>
+        <tr>
+          <td>Falta na saída</td>
+          <td>É uma falta da rede do prédio. O DR do quadro do apartamento é quem pode ver.</td>
+          <td>Fica no secundário. O DR de 30 mA da caixa enxerga, mesmo com o terra do prédio ruim.</td>
+        </tr>
+        <tr>
+          <td>Um substitui o outro?</td>
+          <td>Não isola e não cria terra local.</td>
+          <td>Um isolador enrolado de 127 V para 220 V faria os dois papéis, num núcleo só, do tamanho cheio. A caixa usa os dois em série para o miolo ficar sempre em 220 V e o autotransformador poder sair em bypass.</td>
+        </tr>
+      </tbody>
+    </table>
   </section>
 
   <section id="caixa">
