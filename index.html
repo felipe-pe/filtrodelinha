@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Filtro de linha — caixa de entrada</title>
-<meta name="description" content="Caixa robusta para o setup: janela de tensão, autotransformador, isolador blindado, DR e réguas de 20 A.">
+<meta name="description" content="Caixa robusta: janela de tensão, isolador toroidal de 3 kVA com tela, DR e réguas de 20 A.">
 <style>
   :root {
     --ink: #1a1612;
@@ -165,10 +165,10 @@
   <header class="panel">
     <p class="kicker">Setup · Salvador · caixa completa</p>
     <h1>Filtro de linha.</h1>
-    <p class="lede">Um ponto só para os três PCs, o Mac e o áudio. Na frente, a janela corta sobretensão longa. Depois entram o autotransformador, que põe o miolo em 220 V, e o isolador blindado, que separa o setup da rede do prédio. As réguas de 20 A só distribuem.</p>
+    <p class="lede">Um ponto só para os três PCs, o Mac e o áudio. A janela corta sobretensão longa. Um isolador toroidal sobe de 127 V para 220 V e separa o setup da rede do prédio. As réguas de 20 A só distribuem.</p>
     <div class="specs">
       <span>janela antes do ferro</span>
-      <span>autotransformador</span>
+      <span>isolador de 3 kVA</span>
       <span>isolador blindado</span>
       <span>cerca de 3 kVA</span>
       <span>réguas de 20 A</span>
@@ -179,6 +179,7 @@
     <a href="#medido">O que já foi medido</a>
     <a href="#papeis">O autotransformador</a>
     <a href="#compara">Comparação</a>
+    <a href="#compra">O que comprar</a>
     <a href="#caixa">Ordem da caixa</a>
     <a href="#reguas">Réguas</a>
     <a href="#nao">O que continua fora</a>
@@ -200,7 +201,7 @@
 
   <section id="papeis">
     <h2>O autotransformador</h2>
-    <p class="sub">Ele entra de propósito. Pega os 127 V da tomada e entrega 220 V para o isolador, o filtro, o DR e as réguas. Não é um extra. É o que padroniza o miolo da caixa.</p>
+    <p class="sub">Ele só seria obrigatório se o isolador já fosse 220 V para 220 V e ainda faltasse elevar. Na compra desta caixa, um isolador com dois primários de 127 V faz a elevação e a separação. O que se segue é o que o autotransformador faria, e por que ele perde para esse isolador em segurança.</p>
     <ul class="points">
       <li><strong>Corrente menor daqui pra frente.</strong> A mesma potência em 220 V puxa cerca de metade da corrente. No pico realista, o miolo vê 7 a 8 A em vez de 13 a 14 A.</li>
       <li><strong>Menos calor.</strong> A perda nos contatos, no cabo das réguas e no enrolamento do isolador cai com o quadrado da corrente. Metade da corrente, perto de um quarto do calor.</li>
@@ -216,8 +217,8 @@
         <p>Primário e secundário sem fio em comum. A tela, aberta, desce no terra da entrada e tira o modo comum. No secundário, um parafuso só liga o neutro novo na barra. A rede do prédio não encosta mais no setup.</p>
       </article>
       <article class="card">
-        <h3>O que ele não substitui</h3>
-        <p>O isolador não muda 127 V em 220 V. Quem faz essa conversão é o autotransformador. Os dois ficam em série: primeiro a tensão, depois a separação.</p>
+        <h3>Por que não é ele</h3>
+        <p>O autotransformador não isola e não cria terra local. A falta na saída continua sendo falta da rede do prédio. Quem faz a elevação e a separação, num núcleo só, é o isolador.</p>
       </article>
     </div>
   </section>
@@ -273,15 +274,39 @@
         <tr>
           <td>Um substitui o outro?</td>
           <td>Não isola e não cria terra local.</td>
-          <td>Um isolador enrolado de 127 V para 220 V faria os dois papéis, num núcleo só, do tamanho cheio. A caixa usa os dois em série para o miolo ficar sempre em 220 V e o autotransformador poder sair em bypass.</td>
+          <td>Um isolador com dois primários de 127 V e secundário de 220 V faz os dois papéis, num núcleo só. É o que se compra. O autotransformador só entra se o isolador já for 220 V para 220 V.</td>
         </tr>
       </tbody>
     </table>
   </section>
 
+  <section id="compra">
+    <h2>O isolador é mais seguro. Não é mais eficiente.</h2>
+    <p class="sub">Para choque, terra ruim e ruído que vem da rede, o isolador ganha. Para a conta de luz, ele perde. Direto na tomada quase não há perda de ferro. O autotransformador perde pouco, porque só cerca de 42% da potência cruza o núcleo. No isolador, a potência inteira cruza.</p>
+    <table>
+      <thead><tr><th>Isolador toroidal de 3 kVA</th><th>O que vira calor</th></tr></thead>
+      <tbody>
+        <tr><td>Caixa ligada, PCs desligados</td><td class="num">10 a 25 W</td></tr>
+        <tr><td>Pico realista, cerca de 1.700 W na saída</td><td class="num">50 a 90 W</td></tr>
+        <tr><td>Rendimento nessa carga</td><td class="num">cerca de 95 a 97%</td></tr>
+      </tbody>
+    </table>
+    <p class="call">Cinquenta a noventa watts é uma lâmpada, não um chuveiro. Ligado o dia inteiro, o ferro sozinho fica abaixo de 1 kWh por dia. O que pesa é o calor dentro da caixa. Dois núcleos em série somam perda. Um isolador que também eleve a tensão gasta menos do que o par.</p>
+    <div class="grid" style="margin-top:12px">
+      <article class="card">
+        <h3>O que comprar</h3>
+        <p>Um isolador toroidal, 60 Hz, 3.000 VA contínuos. Dois enrolamentos primários de 127 V: em paralelo na tomada de 127 V, em série quando o prédio já der 220 V. Secundário de 220 V. Tela eletrostática entre os enrolamentos, com fio próprio. Isolação de pelo menos 2,5 kV entre primário e secundário. Folha com perda em vazio e rendimento. Quatro fios de força e o fio da tela.</p>
+      </article>
+      <article class="card">
+        <h3>O que isso dispensa</h3>
+        <p>Esse núcleo sobe para 220 V e isola. O autotransformador deixa de ser peça obrigatória. Peso da ordem de 15 a 20 kg. Peça a perda em vazio por escrito. Quem não informa, não fecha.</p>
+      </article>
+    </div>
+  </section>
+
   <section id="caixa">
     <h2>Ordem da caixa</h2>
-    <p class="sub">A janela é o que torna o autotransformador seguro. Perda de neutro joga cerca de 220 V num primário feito para 127 V. Sem abrir antes, a saída sobe para perto de 380 V.</p>
+    <p class="sub">A janela abre antes do isolador. No 127 V, os dois primários ficam em paralelo. Se a tomada subir para cerca de 220 V por perda de neutro, a janela corta. Sem ela, o secundário sobe junto.</p>
     <div class="schematic" aria-hidden="true">
       <svg viewBox="0 0 860 78" xmlns="http://www.w3.org/2000/svg">
         <line x1="12" y1="34" x2="848" y2="34" stroke="#c47a45" stroke-width="2"/>
@@ -290,19 +315,18 @@
           <circle cx="150" cy="34" r="4" fill="#e2b15a"/><text x="150" y="18">disjuntor</text>
           <circle cx="268" cy="34" r="4" fill="#e2b15a"/><text x="268" y="18">janela</text>
           <circle cx="370" cy="34" r="4" fill="#e2b15a"/><text x="370" y="18">DPS 175 V</text>
-          <circle cx="490" cy="34" r="4" fill="#e2b15a"/><text x="490" y="18">auto 127→220</text>
-          <circle cx="630" cy="34" r="4" fill="#e2b15a"/><text x="630" y="18">isolador</text>
-          <circle cx="760" cy="34" r="4" fill="#e2b15a"/><text x="760" y="18">DR + réguas</text>
-          <text x="490" y="58">220 V no miolo</text>
+          <circle cx="490" cy="34" r="4" fill="#e2b15a"/><text x="490" y="18">isolador</text>
+          <circle cx="640" cy="34" r="4" fill="#e2b15a"/><text x="640" y="18">DR + réguas</text>
+          <text x="490" y="58">127 V entra, 220 V sai, separado</text>
         </g>
       </svg>
     </div>
     <ol class="chain" style="margin-top:12px">
       <li class="step"><div class="n">1</div><div><strong>Disjuntor de 20 A</strong><span>Chave geral. Bipolar quando a entrada for 220 V entre duas fases.</span></div></li>
-      <li class="step"><div class="n">2</div><div><strong>Protetor de janela, ajustável, antes de qualquer ferro</strong><span>Arma entre cerca de 100 e 140 V na rede de 127 V. Fora disso, autotransformador e isolador nem energizam.</span></div></li>
-      <li class="step"><div class="n">3</div><div><strong>DPS de 175 V, classe II, ainda no lado de 127 V</strong><span>Surto curto. No lado de 220 V, depois do autotransformador, o DPS é outro: Uc de 275 V. O de 175 V nesse ponto conduz direto.</span></div></li>
-      <li class="step"><div class="n">4</div><div><strong>Partida suave e o autotransformador</strong><span>Resistor de fio em série por uma fração de segundo, depois o relé o tira. Sem isso o disjuntor abre na energização. Entrada 127 V, saída 220 V.</span></div></li>
-      <li class="step"><div class="n">5</div><div><strong>Isolador toroidal blindado, primário 220 V, secundário 220 V</strong><span>Tela eletrostática aberta, fio próprio no terra da entrada, em nenhum outro ponto. Quatro fios de força mais o fio da tela. Não é autotransformador e não é bivolt por derivação no mesmo enrolamento.</span></div></li>
+      <li class="step"><div class="n">2</div><div><strong>Protetor de janela, ajustável, antes do ferro</strong><span>Arma entre cerca de 100 e 140 V na rede de 127 V. Fora disso, o isolador nem energiza.</span></div></li>
+      <li class="step"><div class="n">3</div><div><strong>DPS de 175 V, classe II, no lado de 127 V</strong><span>Surto curto. No secundário de 220 V o DPS é outro, com Uc de 275 V. O de 175 V nesse ponto conduz direto.</span></div></li>
+      <li class="step"><div class="n">4</div><div><strong>Partida suave</strong><span>Resistor de fio em série por uma fração de segundo, depois o relé o tira. Sem isso o disjuntor abre quando o toroidal magnetiza.</span></div></li>
+      <li class="step"><div class="n">5</div><div><strong>Isolador toroidal, dois primários de 127 V, secundário de 220 V</strong><span>Em 127 V os primários ficam em paralelo. Em 220 V nativo, em série. Tela eletrostática aberta, fio próprio no terra da entrada, em nenhum outro ponto. Não é autotransformador.</span></div></li>
       <li class="step"><div class="n">6</div><div><strong>DR de 30 mA no secundário e a barra</strong><span>Um único vínculo entre o neutro novo e a barra de terra. Das réguas, só o terra volta para essa barra. Aparelho que for só 127 V não entra nesta saída.</span></div></li>
     </ol>
     <p class="call">Filtro EMI de 20 A e 250 V pode sentar no 220 V, entre o isolador e o DR, se a corrente de fuga somada às fontes ficar folgada abaixo de 30 mA. Ele não cura zumbido de 60 Hz. O medidor de trilho fica onde der para ler o pico de verdade.</p>
@@ -324,7 +348,7 @@
   </section>
 
   <footer>
-    <p>O desenho de como o ferro senta na caixa fica com quem monta. Esta ficha é a ordem elétrica: janela, autotransformador, isolador, DR, réguas. Rede de 127 V mata do mesmo jeito. Caixa aberta só desenergizada.</p>
+    <p>O desenho de como o ferro senta na caixa fica com quem monta. A ordem é janela, isolador, DR, réguas. Rede de 127 V mata do mesmo jeito. Caixa aberta só desenergizada.</p>
   </footer>
 </div>
 </body>
