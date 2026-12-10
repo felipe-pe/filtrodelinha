@@ -138,7 +138,14 @@
     overflow-x: auto;
   }
   .schematic svg { width: 100%; min-width: 720px; height: auto; display: block; }
-  ul.nope { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  ul.points { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  ul.points li {
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  ul.points strong { display: block; }
   ul.nope li {
     background: var(--sheet);
     border: 1px solid var(--line);
@@ -170,7 +177,7 @@
   </header>
   <nav>
     <a href="#medido">O que já foi medido</a>
-    <a href="#papeis">Os dois ferros</a>
+    <a href="#papeis">O autotransformador</a>
     <a href="#caixa">Ordem da caixa</a>
     <a href="#reguas">Réguas</a>
     <a href="#nao">O que continua fora</a>
@@ -191,18 +198,27 @@
   </section>
 
   <section id="papeis">
-    <h2>Os dois ferros, cada um no seu papel</h2>
-    <div class="grid">
-      <article class="card">
-        <h3>Autotransformador</h3>
-        <p>Entrada 127 V, saída 220 V para o resto da caixa. No miolo a corrente cai pela metade, e régua, filtro e isolador trabalham folgados. A tomada da parede continua entregando a potência inteira, mais a perda. Não é um jeito de fazer um circuito de 10 A virar um de 20 A.</p>
-      </article>
+    <h2>O autotransformador</h2>
+    <p class="sub">Ele entra de propósito. Pega os 127 V da tomada e entrega 220 V para o isolador, o filtro, o DR e as réguas. Não é um extra. É o que padroniza o miolo da caixa.</p>
+    <ul class="points">
+      <li><strong>Corrente menor daqui pra frente.</strong> A mesma potência em 220 V puxa cerca de metade da corrente. No pico realista, o miolo vê 7 a 8 A em vez de 13 a 14 A.</li>
+      <li><strong>Menos calor.</strong> A perda nos contatos, no cabo das réguas e no enrolamento do isolador cai com o quadrado da corrente. Metade da corrente, perto de um quarto do calor.</li>
+      <li><strong>Menos queda até o PC.</strong> Queda é corrente vezes resistência do cabo. Com menos ampère, a tensão na fonte não afunda quando os três ligam.</li>
+      <li><strong>Folga nos 20 A internos.</strong> Régua, filtro EMI e DR de 20 A passam a trabalhar longe do limite. O disjuntor da parede continua sendo o teto.</li>
+      <li><strong>Um padrão só.</strong> Isolador, DPS de saída, régua e fonte ficam especificados em 220 V. No próximo apartamento, se já houver 220 V nativo, o autotransformador sai em bypass e nada atrás dele muda.</li>
+      <li><strong>Isolador mais simples.</strong> O primário dele nasce em 220 V. Não precisa de dois enrolamentos, um para 127 V e outro para 220 V, nem de chave de tensão no meio do setup.</li>
+    </ul>
+    <p class="call">O autotransformador não aumenta o que a tomada entrega. A parede continua vendo a potência inteira, mais a perda dele. Por isso a janela fica na frente, e o tamanho segue perto de 3 kVA se o conjunto inteiro passar por ele.</p>
+    <div class="grid" style="margin-top:12px">
       <article class="card">
         <h3>Isolador blindado</h3>
-        <p>Primário e secundário sem fio em comum. A tela, aberta, desce no terra da entrada e tira o modo comum. No secundário, um parafuso só liga o neutro novo na barra. Dali saem o terra das réguas e das carcaças. A rede do prédio não encosta mais no setup.</p>
+        <p>Primário e secundário sem fio em comum. A tela, aberta, desce no terra da entrada e tira o modo comum. No secundário, um parafuso só liga o neutro novo na barra. A rede do prédio não encosta mais no setup.</p>
+      </article>
+      <article class="card">
+        <h3>O que ele não substitui</h3>
+        <p>O isolador não muda 127 V em 220 V. Quem faz essa conversão é o autotransformador. Os dois ficam em série: primeiro a tensão, depois a separação.</p>
       </article>
     </div>
-    <p class="call">Os dois são da ordem de 3 kVA se o conjunto inteiro passar por eles: 1,5 vez o pico de 1.400 a 1.700 W. Um toroidal pequeno de áudio satura e esquenta. Em prédio que já tenha 220 V nativo, o autotransformador fica em bypass e o isolador recebe as duas fases direto.</p>
   </section>
 
   <section id="caixa">
